@@ -33,8 +33,15 @@ jobs:
           DH_USER: ${{ secrets.DOCKERHUB_USERNAME }}
           DH_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
+          # Safe diagnostics: report PRESENCE and SHAPE only, never values.
+          printf 'DOCKERHUB_USERNAME set:    %s\n' "${DH_USER:+yes}"
+          printf 'DOCKERHUB_USERNAME length: %s\n' "${#DH_USER}"
+          printf 'DOCKERHUB_TOKEN set:       %s\n' "${DH_TOKEN:+yes}"
+          printf 'DOCKERHUB_TOKEN length:    %s\n' "${#DH_TOKEN}"
+          case "$DH_USER"  in (*[[:space:]]*) echo 'WARNING: DOCKERHUB_USERNAME contains whitespace';; esac
+          case "$DH_TOKEN" in (*[[:space:]]*) echo 'WARNING: DOCKERHUB_TOKEN contains whitespace';;  esac
           if [ -n "$DH_USER" ] && [ -n "$DH_TOKEN" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "enabled=true"  >> "$GITHUB_OUTPUT"
             echo "user=$DH_USER" >> "$GITHUB_OUTPUT"
           else
             echo "enabled=false" >> "$GITHUB_OUTPUT"
