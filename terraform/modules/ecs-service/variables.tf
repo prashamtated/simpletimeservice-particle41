@@ -19,7 +19,7 @@ variable "private_subnet_ids" {
 }
 
 variable "container_image" {
-  description = "Full container image reference (e.g. docker.io/user/repo:tag)."
+  description = "Full container image reference (e.g. ghcr.io/user/repo:tag)."
   type        = string
 }
 

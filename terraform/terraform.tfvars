@@ -14,8 +14,8 @@ azs            = ["us-east-1a", "us-east-1b"]
 one_nat_per_az = false
 
 # Replace with the image built from ./app and pushed to your public registry.
-# The image published from this repo's GitHub Actions pipeline is a sensible default.
-container_image = "docker.io/prashamt/simpletimeservice:latest"
+# The image published from this repo's GitHub Actions pipeline (GHCR) is a sensible default.
+container_image = "ghcr.io/prashamtated/simpletimeservice:latest"
 container_port  = 8080
 listener_port   = 80
 

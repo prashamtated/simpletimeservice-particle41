@@ -79,10 +79,9 @@ hits the sweet spot for the challenge.
 
 The published image is available at:
 
-- **Docker Hub:** `docker.io/prashamt/simpletimeservice:latest`
-- **GHCR (mirror):** `ghcr.io/<your-gh-user>/simpletimeservice:latest`
+- **GHCR:** `ghcr.io/prashamtated/simpletimeservice:latest`
 
-Both tags are built by [`.github/workflows/docker-publish.yml`](./.github/workflows/docker-publish.yml)
+The image is built by [`.github/workflows/docker-publish.yml`](./.github/workflows/docker-publish.yml)
 for `linux/amd64` and `linux/arm64`.
 
 ### Acceptance-criteria checklist
@@ -93,7 +92,7 @@ for `linux/amd64` and `linux/arm64`.
 | `timestamp` + `ip` fields                       | `app/main.py` (honours `X-Forwarded-For` from the ALB)       |
 | Non-root user inside the container              | `app/Dockerfile` (`USER app`, UID `10001`)                   |
 | Small image                                     | Multi-stage build on `python:3.12-alpine` (~60 MB compressed)|
-| Publicly pullable                               | CI pushes to Docker Hub + GHCR on every `main` commit        |
+| Publicly pullable                               | CI pushes to GHCR on every `main` commit                     |
 
 ### Run it locally
 
@@ -147,7 +146,7 @@ The most common things to change:
 | ------------------ | ------------------------------------------------- | -------------------------------------------- |
 | `aws_region`       | `us-east-1`                                       | Any region with ≥ 2 AZs.                     |
 | `azs`              | `["us-east-1a", "us-east-1b"]`                    | Must match the region.                       |
-| `container_image`  | `docker.io/prashamt/simpletimeservice:latest`     | Point at your own image if you rebuilt it.   |
+| `container_image`  | `ghcr.io/prashamtated/simpletimeservice:latest`   | Point at your own image if you rebuilt it.   |
 | `one_nat_per_az`   | `false`                                           | Set `true` for AZ-resilient egress (2x cost).|
 | `desired_count`    | `2`                                               | Starting Fargate task count.                 |
 
@@ -198,8 +197,8 @@ terraform destroy -auto-approve
       14-day retention policy.
 - [x] **Multi-arch container image** (`linux/amd64` + `linux/arm64`).
 - [x] **CI/CD pipeline** — `.github/workflows/docker-publish.yml` builds and
-      publishes the image to Docker Hub + GHCR on every push to `main`, and a
-      second workflow runs `terraform fmt -check` + `terraform validate` on PRs.
+      publishes the image to GHCR on every push to `main`, and a second workflow
+      runs `terraform fmt -check` + `terraform validate` on PRs.
 - [x] **Remote backend stub** — `terraform/versions.tf` has a ready-to-go S3
       backend block, commented out so the default workflow is local-state.
 

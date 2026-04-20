@@ -35,11 +35,11 @@ variable "one_nat_per_az" {
 }
 
 variable "container_image" {
-  description = "Container image that ECS should run. Override in terraform.tfvars."
+  description = "Container image (full reference, e.g. ghcr.io/user/repo:tag) that ECS should run. Override in terraform.tfvars."
   type        = string
-  # Default points at the image published from this repo's CI pipeline.
+  # Default points at the image published from this repo's CI pipeline on GHCR.
   # Replace with your own public image if you fork the repo.
-  default = "docker.io/library/nginx:alpine"
+  default = "ghcr.io/prashamtated/simpletimeservice:latest"
 }
 
 variable "container_port" {
