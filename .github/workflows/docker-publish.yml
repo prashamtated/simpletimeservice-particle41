@@ -33,11 +33,20 @@ jobs:
           DH_USER: ${{ secrets.DOCKERHUB_USERNAME }}
           DH_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
-          # Safe diagnostics: report PRESENCE and SHAPE only, never values.
+          # Safe diagnostics: presence, shape, public prefix, and character-class summary only.
           printf 'DOCKERHUB_USERNAME set:    %s\n' "${DH_USER:+yes}"
           printf 'DOCKERHUB_USERNAME length: %s\n' "${#DH_USER}"
           printf 'DOCKERHUB_TOKEN set:       %s\n' "${DH_TOKEN:+yes}"
           printf 'DOCKERHUB_TOKEN length:    %s\n' "${#DH_TOKEN}"
+          # First 4 chars only — "dckr" is the public PAT prefix, so revealing this leaks nothing.
+          # If this prints anything other than "dckr", the value in the secret isn't a Docker Hub PAT at all.
+          token_prefix=$(printf '%s' "$DH_TOKEN" | head -c 4)
+          printf 'DOCKERHUB_TOKEN prefix:    %s\n' "$token_prefix"
+          # Summarise character classes without revealing any characters.
+          nonprint=$(printf '%s' "$DH_TOKEN" | LC_ALL=C tr -d '[:print:]' | wc -c | tr -d ' ')
+          printable=$(printf '%s' "$DH_TOKEN" | LC_ALL=C tr -cd '[:print:]' | wc -c | tr -d ' ')
+          printf 'DOCKERHUB_TOKEN printable chars:    %s\n' "$printable"
+          printf 'DOCKERHUB_TOKEN nonprintable chars: %s\n' "$nonprint"
           case "$DH_USER"  in (*[[:space:]]*) echo 'WARNING: DOCKERHUB_USERNAME contains whitespace';; esac
           case "$DH_TOKEN" in (*[[:space:]]*) echo 'WARNING: DOCKERHUB_TOKEN contains whitespace';;  esac
           if [ -n "$DH_USER" ] && [ -n "$DH_TOKEN" ]; then
