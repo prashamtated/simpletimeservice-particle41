@@ -31,8 +31,9 @@ jobs:
         id: dhcreds
         env:
           DH_USER: ${{ secrets.DOCKERHUB_USERNAME }}
+          DH_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
         run: |
-          if [ -n "$DH_USER" ]; then
+          if [ -n "$DH_USER" ] && [ -n "$DH_TOKEN" ]; then
             echo "enabled=true" >> "$GITHUB_OUTPUT"
             echo "user=$DH_USER" >> "$GITHUB_OUTPUT"
           else
