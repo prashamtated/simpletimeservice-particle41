@@ -42,7 +42,7 @@ jobs:
           # If this prints anything other than "dckr", the value in the secret isn't a Docker Hub PAT at all.
           token_prefix=$(printf '%s' "$DH_TOKEN" | head -c 4)
           printf 'DOCKERHUB_TOKEN prefix:    %s\n' "$token_prefix"
-          # Summarise character classes without revealing any characters.
+          # Summarise characters classes without revealing any characters.
           nonprint=$(printf '%s' "$DH_TOKEN" | LC_ALL=C tr -d '[:print:]' | wc -c | tr -d ' ')
           printable=$(printf '%s' "$DH_TOKEN" | LC_ALL=C tr -cd '[:print:]' | wc -c | tr -d ' ')
           printf 'DOCKERHUB_TOKEN printable chars:    %s\n' "$printable"
