@@ -3,7 +3,7 @@ terraform {
 
   required_providers {
     aws = {
-      source  = "hashicorp/aws"
+      source = "hashicorp/aws"
       # v6+ is required for the `region` attribute on `data.aws_region`
       # used by the ecs-service module's awslogs configuration.
       version = ">= 6.0"
